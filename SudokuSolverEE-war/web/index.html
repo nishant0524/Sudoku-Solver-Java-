@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Solver</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        td {
+            padding: 0;
+            border: 1px solid #ccc;
+        }
+
+        input {
+            width: 40px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-size: 18px;
+            outline: none;
+            background-color: white;
+            border-radius: 4px;
+            transition: box-shadow 0.2s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 5px #2196f3;
+        }
+
+        /* Thicker borders for 3x3 grids */
+        td:nth-child(3),
+        td:nth-child(6) {
+            border-right: 2px solid #333;
+        }
+
+        tr:nth-child(3) td,
+        tr:nth-child(6) td {
+            border-bottom: 2px solid #333;
+        }
+
+        .submit-button {
+            background-color: #2196f3;
+            color: white;
+            font-size: 16px;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <h2>Sudoku Solver</h2>
+    <form method="post" action="SudokuServlet">
+        <table>
+            <!-- 9x9 input grid -->
+            <!-- This can be generated dynamically, but here it's written out for full HTML compatibility -->
+
+            <!-- Loop through rows -->
+            <!-- Each cell is named like cell_0_0, cell_0_1, ..., cell_8_8 -->
+            <!-- You can easily generate this with a small script if needed -->
+            <!-- I'll show just 3 rows here, the rest are continued below -->
+
+            <!-- Row 0 -->
+            <tr>
+                <td><input type="text" name="cell_0_0" maxlength="1"></td>
+                <td><input type="text" name="cell_0_1" maxlength="1"></td>
+                <td><input type="text" name="cell_0_2" maxlength="1"></td>
+                <td><input type="text" name="cell_0_3" maxlength="1"></td>
+                <td><input type="text" name="cell_0_4" maxlength="1"></td>
+                <td><input type="text" name="cell_0_5" maxlength="1"></td>
+                <td><input type="text" name="cell_0_6" maxlength="1"></td>
+                <td><input type="text" name="cell_0_7" maxlength="1"></td>
+                <td><input type="text" name="cell_0_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Row 1 -->
+            <tr>
+                <td><input type="text" name="cell_1_0" maxlength="1"></td>
+                <td><input type="text" name="cell_1_1" maxlength="1"></td>
+                <td><input type="text" name="cell_1_2" maxlength="1"></td>
+                <td><input type="text" name="cell_1_3" maxlength="1"></td>
+                <td><input type="text" name="cell_1_4" maxlength="1"></td>
+                <td><input type="text" name="cell_1_5" maxlength="1"></td>
+                <td><input type="text" name="cell_1_6" maxlength="1"></td>
+                <td><input type="text" name="cell_1_7" maxlength="1"></td>
+                <td><input type="text" name="cell_1_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+                <td><input type="text" name="cell_2_0" maxlength="1"></td>
+                <td><input type="text" name="cell_2_1" maxlength="1"></td>
+                <td><input type="text" name="cell_2_2" maxlength="1"></td>
+                <td><input type="text" name="cell_2_3" maxlength="1"></td>
+                <td><input type="text" name="cell_2_4" maxlength="1"></td>
+                <td><input type="text" name="cell_2_5" maxlength="1"></td>
+                <td><input type="text" name="cell_2_6" maxlength="1"></td>
+                <td><input type="text" name="cell_2_7" maxlength="1"></td>
+                <td><input type="text" name="cell_2_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Rows 3–8... (just copy and adjust the row index accordingly) -->
+            <!-- If you'd like, I can generate the full 9 rows instantly too -->
+
+            <!-- Row 3 -->
+            <tr>
+                <td><input type="text" name="cell_3_0" maxlength="1"></td>
+                <td><input type="text" name="cell_3_1" maxlength="1"></td>
+                <td><input type="text" name="cell_3_2" maxlength="1"></td>
+                <td><input type="text" name="cell_3_3" maxlength="1"></td>
+                <td><input type="text" name="cell_3_4" maxlength="1"></td>
+                <td><input type="text" name="cell_3_5" maxlength="1"></td>
+                <td><input type="text" name="cell_3_6" maxlength="1"></td>
+                <td><input type="text" name="cell_3_7" maxlength="1"></td>
+                <td><input type="text" name="cell_3_8" maxlength="1"></td>
+            </tr>
+
+            <!-- ... (continue until Row 8) -->
+            <!-- Row 4 -->
+            <tr>
+                <td><input type="text" name="cell_4_0" maxlength="1"></td>
+                <td><input type="text" name="cell_4_1" maxlength="1"></td>
+                <td><input type="text" name="cell_4_2" maxlength="1"></td>
+                <td><input type="text" name="cell_4_3" maxlength="1"></td>
+                <td><input type="text" name="cell_4_4" maxlength="1"></td>
+                <td><input type="text" name="cell_4_5" maxlength="1"></td>
+                <td><input type="text" name="cell_4_6" maxlength="1"></td>
+                <td><input type="text" name="cell_4_7" maxlength="1"></td>
+                <td><input type="text" name="cell_4_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr>
+                <td><input type="text" name="cell_5_0" maxlength="1"></td>
+                <td><input type="text" name="cell_5_1" maxlength="1"></td>
+                <td><input type="text" name="cell_5_2" maxlength="1"></td>
+                <td><input type="text" name="cell_5_3" maxlength="1"></td>
+                <td><input type="text" name="cell_5_4" maxlength="1"></td>
+                <td><input type="text" name="cell_5_5" maxlength="1"></td>
+                <td><input type="text" name="cell_5_6" maxlength="1"></td>
+                <td><input type="text" name="cell_5_7" maxlength="1"></td>
+                <td><input type="text" name="cell_5_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Row 6 -->
+            <tr>
+                <td><input type="text" name="cell_6_0" maxlength="1"></td>
+                <td><input type="text" name="cell_6_1" maxlength="1"></td>
+                <td><input type="text" name="cell_6_2" maxlength="1"></td>
+                <td><input type="text" name="cell_6_3" maxlength="1"></td>
+                <td><input type="text" name="cell_6_4" maxlength="1"></td>
+                <td><input type="text" name="cell_6_5" maxlength="1"></td>
+                <td><input type="text" name="cell_6_6" maxlength="1"></td>
+                <td><input type="text" name="cell_6_7" maxlength="1"></td>
+                <td><input type="text" name="cell_6_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Row 7 -->
+            <tr>
+                <td><input type="text" name="cell_7_0" maxlength="1"></td>
+                <td><input type="text" name="cell_7_1" maxlength="1"></td>
+                <td><input type="text" name="cell_7_2" maxlength="1"></td>
+                <td><input type="text" name="cell_7_3" maxlength="1"></td>
+                <td><input type="text" name="cell_7_4" maxlength="1"></td>
+                <td><input type="text" name="cell_7_5" maxlength="1"></td>
+                <td><input type="text" name="cell_7_6" maxlength="1"></td>
+                <td><input type="text" name="cell_7_7" maxlength="1"></td>
+                <td><input type="text" name="cell_7_8" maxlength="1"></td>
+            </tr>
+
+            <!-- Row 8 -->
+            <tr>
+                <td><input type="text" name="cell_8_0" maxlength="1"></td>
+                <td><input type="text" name="cell_8_1" maxlength="1"></td>
+                <td><input type="text" name="cell_8_2" maxlength="1"></td>
+                <td><input type="text" name="cell_8_3" maxlength="1"></td>
+                <td><input type="text" name="cell_8_4" maxlength="1"></td>
+                <td><input type="text" name="cell_8_5" maxlength="1"></td>
+                <td><input type="text" name="cell_8_6" maxlength="1"></td>
+                <td><input type="text" name="cell_8_7" maxlength="1"></td>
+                <td><input type="text" name="cell_8_8" maxlength="1"></td>
+            </tr>
+        </table>
+        <button class="submit-button" type="submit">Solve Sudoku</button>
+    </form>
+</body>
+</html>
